@@ -1,0 +1,268 @@
+---
+title: "How TransNetV2 Detects Shot Boundaries"
+slug: "how-transnetv2-detects-shot-boundaries"
+description: "An architectural reading of TransNetV2 and a practical account of turning per-frame scores into reliable cut and transition intervals."
+date: "2026-07-15"
+updated: "2026-07-18"
+tags:
+  - "Video Understanding"
+  - "TransNetV2"
+  - "Temporal Models"
+category: "Video Understanding"
+question: "What evidence distinguishes a camera cut from ordinary motion, and how should per-frame boundary probabilities become usable shots?"
+draft: false
+featured: false
+---
+
+Shot boundary detection is the indexing layer beneath many video systems. Before
+selecting keyframes, deduplicating views, or embedding a long recording, we need to
+know where one continuous camera take ends and another begins.
+
+A threshold on adjacent-frame pixel difference handles easy hard cuts. It also
+fires on flashes, rapid ego motion, exposure changes, and occlusion. Gradual
+transitions create the opposite problem: no single pair of frames is different
+enough, although the visual source changes across a short interval. TransNetV2
+learns temporal evidence for both cases.
+
+## Define the boundary before detecting it
+
+Suppose a video contains frames $f_0,\ldots,f_{T-1}$. A detector outputs a
+probability $p_t$ associated with frame index $t$. That value is not useful until
+its convention is explicit:
+
+- does $t$ denote the last frame of the old shot or the first frame of the new one?
+- does a gradual transition produce one centre frame or an interval?
+- does the timestamp refer to presentation time from the container or to
+  $t/\text{fps}$?
+
+For variable-frame-rate material, use decoded presentation timestamps. Assuming a
+constant frame rate creates drift precisely where a downstream user expects a
+boundary to be exact.
+
+<Callout tone="note" title="Pipeline invariant">
+
+Store shots as half-open frame intervals `[start, end)`. Adjacent shots then meet
+without sharing or dropping a frame, and a shot’s length is simply `end - start`.
+
+</Callout>
+
+## Why pairwise difference is insufficient
+
+A basic detector might compute
+
+$$
+d_t = \frac{1}{HWC}\lVert f_t-f_{t-1}\rVert_1
+$$
+
+and declare a boundary when $d_t$ exceeds a threshold. This ignores temporal
+context. A bright flash raises one difference and then reverses on the next frame;
+a true cut tends to establish a new, persistent visual regime. A dissolve spreads
+moderate change across several frames.
+
+The model therefore needs a temporal receptive field, local visual descriptors,
+and evidence about whether similarities before and after a candidate frame form
+two coherent groups.
+
+## The TransNetV2 evidence path
+
+TransNetV2 is a feed-forward temporal convolutional model. Its main learned stream
+uses stacks of dilated 3D convolutional cells. Spatial dimensions are progressively
+pooled while temporal dilation expands the frame context without requiring a
+recurrent network.
+
+At a high level, the network combines three kinds of evidence:
+
+1. **learned spatiotemporal features** from the dilated convolution stack;
+2. **frame-similarity features** that expose repeated or abruptly changing learned
+   representations across the temporal window;
+3. **colour-histogram similarities** that provide a simple signal when appearance
+   distributions change.
+
+The handcrafted branches do not replace learned features. They give the classifier
+direct access to comparisons that a compact convolutional network would otherwise
+need to rediscover.
+
+<Figure
+  number="1"
+  caption="A conceptual inference window. Dilated temporal convolutions aggregate local frame evidence; similarity branches compare positions across the window; the head emits a probability for every central frame."
+>
+  <div className="shot-model-diagram" role="img" aria-label="Frames flow into temporal convolutions and similarity features, then into a boundary probability sequence">
+    <div className="shot-frame-strip">
+      <i>fₜ₋₃</i><i>fₜ₋₂</i><i>fₜ₋₁</i><i className="is-boundary">fₜ</i><i>fₜ₊₁</i><i>fₜ₊₂</i>
+    </div>
+    <span aria-hidden="true">↓</span>
+    <div className="shot-feature-rows">
+      <span>Dilated 3D convolutions</span>
+      <span>Learned frame similarity</span>
+      <span>RGB histogram similarity</span>
+    </div>
+    <span aria-hidden="true">↓</span>
+    <div className="shot-probability-strip">
+      <i style={{"--p": "8%"}}></i>
+      <i style={{"--p": "12%"}}></i>
+      <i style={{"--p": "36%"}}></i>
+      <i className="is-peak" style={{"--p": "94%"}}></i>
+      <i style={{"--p": "24%"}}></i>
+      <i style={{"--p": "7%"}}></i>
+    </div>
+  </div>
+</Figure>
+
+### Dilated temporal convolutions
+
+A standard temporal convolution with kernel width three sees nearby frames.
+Increasing dilation to $1,2,4,\ldots$ spaces the sampled positions apart, enlarging
+the receptive field while retaining a small kernel. Stacking multiple dilation
+rates lets the model detect an abrupt discontinuity and reason about the stable
+segments on either side.
+
+Three-dimensional kernels initially mix space and time, so the representation can
+distinguish coherent object or camera motion from a whole-frame source change.
+Spatial pooling then makes later computation economical.
+
+### Similarity features
+
+If $e_t$ is a learned frame embedding, a similarity branch can expose a local
+matrix such as
+
+$$
+M_{ij}
+=
+\frac{e_i^\top e_j}{\lVert e_i\rVert_2\lVert e_j\rVert_2}.
+$$
+
+Near a clean cut, frames on the same side are often mutually similar while
+cross-boundary pairs are less similar. The matrix contains that block structure
+more directly than a one-dimensional difference score.
+
+Colour histograms add a complementary, low-frequency comparison. They are not
+reliable by themselves—two different scenes can share a palette—but can reinforce
+other evidence.
+
+## Two training views of a transition
+
+The architecture includes a primary per-frame prediction and an auxiliary
+“many-hot” prediction. The auxiliary target marks a neighbourhood around a
+transition rather than requiring all evidence to collapse onto one exact frame.
+This is useful for gradual transitions, where several frames legitimately contain
+mixed visual sources.
+
+The primary head still produces localized scores for inference. The auxiliary task
+acts as additional supervision during training; it should not be confused with
+simply smoothing final probabilities.
+
+## Windowed inference without seams
+
+Long videos are decoded in overlapping windows. A model needs context on both sides
+of a candidate boundary, so predictions near a window edge are less trustworthy.
+A practical implementation keeps only the central region of each window and uses
+the overlap as context.
+
+Let the model consume $W$ frames and let $c$ frames on each side be context. The
+stride is then
+
+$$
+\operatorname{stride}=W-2c.
+$$
+
+Pad the first and last windows by repeating edge frames (or follow the reference
+implementation’s policy), and retain timestamps from the original decoded frames.
+Test stitching with a synthetic boundary placed at every possible window offset;
+otherwise periodic misses can hide in aggregate metrics.
+
+## From probabilities to transitions
+
+For a hard-cut-only application, thresholding may be enough. For mixed transitions,
+group contiguous positive frames into intervals and merge very small gaps.
+
+```python title="postprocess_boundaries.py" showLineNumbers
+from collections.abc import Iterable
+
+
+def positive_runs(
+    probabilities: Iterable[float],
+    threshold: float = 0.5,
+) -> list[tuple[int, int]]:
+    """Return inclusive runs whose probabilities cross the threshold."""
+    runs: list[tuple[int, int]] = []
+    start: int | None = None
+
+    values = list(probabilities)
+    for index, value in enumerate(values):
+        if value >= threshold and start is None:
+            start = index
+        if value < threshold and start is not None:
+            runs.append((start, index - 1))
+            start = None
+
+    if start is not None:
+        runs.append((start, len(values) - 1))
+    return runs
+```
+
+This function intentionally stops before converting runs into shots. Product
+requirements decide whether a gradual interval becomes one cut at its centre,
+excludes the blended frames, or is retained as a transition object with start and
+end timestamps.
+
+<EquationNote>
+
+Thresholds should be chosen on a validation distribution with the intended metric.
+Optimizing framewise accuracy is usually misleading because non-boundary frames
+outnumber transitions by orders of magnitude.
+
+</EquationNote>
+
+## Failure modes worth sampling
+
+Aggregate F1 does not reveal whether the detector is useful for a POV processing
+pipeline. Review at least these slices:
+
+- rapid head or camera rotation;
+- passing behind a dark object or through a doorway;
+- flashes, exposure correction, and lights switching;
+- repeated views of the same scene across a true edit;
+- dissolves and fades to black;
+- overlays or inserted graphics;
+- very short shots;
+- corrupted or duplicated decoded frames.
+
+False positives from fast motion can fragment a shot into tiny pieces, causing
+keyframe selection to overrepresent that moment. False negatives merge different
+scenes, which can make a single embedding or representative keyframe meaningless.
+Measure the downstream effect as well as boundary F1.
+
+## Integrating with keyframe selection
+
+A robust shot-aware pipeline follows a simple order:
+
+1. decode frames and preserve timestamps;
+2. infer boundary probabilities in overlapping windows;
+3. convert transition runs into half-open shot intervals;
+4. reject or specially handle implausibly short intervals;
+5. sample candidate frames away from transition blends;
+6. embed candidates and remove near-duplicates within each shot;
+7. retain boundary confidence and provenance for inspection.
+
+The boundary detector provides structure, not semantic importance. A long static
+shot and a short important action may need different keyframe policies. Keeping the
+shot intervals and confidence scores separate from later ranking makes those
+policies replaceable.
+
+<Callout tone="insight" title="The architectural lesson">
+
+TransNetV2 works from evidence at multiple scales: local spatiotemporal change,
+pairwise appearance similarity, and temporal context. Its useful abstraction is not
+“large pixel difference,” but “a persistent change of visual source around this
+time.”
+
+</Callout>
+
+## References
+
+<References title="Selected sources">
+
+1. Souček and Lokoč. “TransNet V2: An Effective Deep Network Architecture for Fast Shot Transition Detection.” arXiv, 2020.
+2. Apostolidis and Mezaris. “Fast Shot Segmentation Combining Global and Local Visual Descriptors.” ICASSP, 2014.
+
+</References>

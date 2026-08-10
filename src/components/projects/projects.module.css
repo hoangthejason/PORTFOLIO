@@ -1,0 +1,1374 @@
+.projectsPage,
+.projectCaseStudy {
+  --project-ink: var(--foreground, #f7f8f2);
+  --project-muted: var(--foreground-muted, #aab6c5);
+  --project-subtle: var(--foreground-subtle, #77869a);
+  --project-accent: var(--accent, #f3df8b);
+  --project-border: var(--border, rgba(255, 255, 255, 0.1));
+  --project-border-strong: var(--border-strong, rgba(255, 255, 255, 0.18));
+  --project-surface: var(--surface, #102033);
+  width: min(100% - 40px, 1240px);
+  margin-inline: auto;
+}
+
+.projectsPage {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem) 8rem;
+}
+
+.projectsIntroduction {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(19rem, 0.28fr);
+  gap: clamp(3rem, 9vw, 9rem);
+  align-items: end;
+  padding-bottom: clamp(3.25rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--project-border-strong);
+}
+
+.pageEyebrow,
+.caseStudyEyebrow,
+.figureKicker {
+  margin: 0 0 1.1rem;
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.projectsIntroduction h1 {
+  max-width: 13ch;
+  margin: 0;
+  color: var(--project-ink);
+  font-size: clamp(3.25rem, 7.4vw, 7.25rem);
+  font-weight: 560;
+  letter-spacing: -0.065em;
+  line-height: 0.93;
+}
+
+.projectsIntroductionAside {
+  padding-bottom: 0.35rem;
+}
+
+.projectsIntroductionAside p {
+  margin: 0;
+  color: var(--project-muted);
+  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  line-height: 1.72;
+}
+
+.projectsIntroductionAside dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--project-border);
+}
+
+.projectsIntroductionAside dt,
+.caseStudyDates dt {
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.projectsIntroductionAside dd,
+.caseStudyDates dd {
+  margin: 0.35rem 0 0;
+  color: var(--project-ink);
+  font-size: 0.9rem;
+}
+
+.projectHierarchy {
+  display: grid;
+  gap: 0;
+}
+
+.featuredProject {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(25rem, 1.18fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+  border-bottom: 1px solid var(--project-border-strong);
+}
+
+.projectHeading {
+  min-width: 0;
+}
+
+.projectIndexRow,
+.statusLine,
+.projectIndexFooter {
+  display: flex;
+  align-items: center;
+}
+
+.projectIndexRow {
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.projectIndexRow span:first-child {
+  color: var(--project-accent);
+}
+
+.projectHeading h2,
+.logProject h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.1rem, 4.6vw, 4.8rem);
+  font-weight: 560;
+  letter-spacing: -0.047em;
+  line-height: 1.02;
+}
+
+.projectHeading h2 a,
+.logProject h2 a {
+  color: var(--project-ink);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.projectHeading h2 a:hover,
+.projectHeading h2 a:focus-visible,
+.logProject h2 a:hover,
+.logProject h2 a:focus-visible {
+  color: var(--project-accent);
+  text-decoration: underline;
+}
+
+.projectSummary {
+  max-width: 63ch;
+  margin: 1.6rem 0 0;
+  color: var(--project-muted);
+  font-size: clamp(1rem, 1.35vw, 1.13rem);
+  line-height: 1.72;
+}
+
+.statusLine {
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.65rem;
+  color: var(--project-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.025em;
+}
+
+.statusLine time::before {
+  content: "·";
+  margin-right: 0.6rem;
+  color: var(--project-subtle);
+}
+
+.statusMarker {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--project-accent);
+  box-shadow: 0 0 0 3px rgba(243, 223, 139, 0.1);
+}
+
+.technologyLine,
+.caseStudyTechnology {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.15rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technologyLine li,
+.caseStudyTechnology li {
+  color: var(--project-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.68rem;
+}
+
+.technologyLine li:not(:last-child)::after,
+.caseStudyTechnology li:not(:last-child)::after {
+  content: "/";
+  margin-left: 1.15rem;
+  color: var(--project-subtle);
+}
+
+.featuredQuestion {
+  grid-column: 1;
+  padding-top: 2rem;
+  border-top: 1px solid var(--project-border);
+}
+
+.featuredQuestion span {
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.featuredQuestion p {
+  margin: 0.8rem 0 0;
+  color: var(--project-ink);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.projectIndexFooter {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  align-self: end;
+  gap: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--project-border);
+}
+
+.projectIndexFooter .technologyLine,
+.projectIndexFooter .statusLine {
+  margin: 0;
+}
+
+.textLink {
+  flex: 0 0 auto;
+  color: var(--project-ink);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.71rem;
+  letter-spacing: 0.035em;
+  text-decoration-color: var(--project-border-strong);
+  text-underline-offset: 0.28em;
+}
+
+.textLink span {
+  color: var(--project-accent);
+}
+
+.textLink:hover,
+.textLink:focus-visible {
+  color: var(--project-accent);
+}
+
+.projectSequenceRule {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 2rem;
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.projectSequenceRule span:first-child {
+  color: var(--project-accent);
+}
+
+.projectSequenceRule i {
+  height: 1px;
+  background: var(--project-border);
+}
+
+.secondaryProject {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: center;
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+
+.secondaryProject .projectHeading h2 {
+  font-size: clamp(2rem, 4vw, 3.65rem);
+}
+
+.secondaryProject .textLink {
+  display: inline-block;
+  margin-top: 2.25rem;
+}
+
+.logProject {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  margin-top: clamp(2rem, 5vw, 5rem);
+  border-block: 1px solid var(--project-border-strong);
+}
+
+.logRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding-block: 2rem;
+  border-right: 1px solid var(--project-border);
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.67rem;
+  letter-spacing: 0.09em;
+}
+
+.logRail i {
+  width: 1px;
+  min-height: 6rem;
+  flex: 1;
+  background: linear-gradient(var(--project-accent), var(--project-border));
+}
+
+.logRail span:last-child {
+  color: var(--project-subtle);
+  writing-mode: vertical-rl;
+}
+
+.logProjectBody {
+  padding: clamp(2.25rem, 5vw, 5rem);
+}
+
+.logProject h2 {
+  max-width: none;
+  font-size: clamp(2rem, 4vw, 4rem);
+}
+
+.logProject blockquote {
+  max-width: 62ch;
+  margin: 2.5rem 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 2px solid var(--project-accent);
+  color: var(--project-ink);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.62;
+}
+
+.logSteps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--project-border);
+}
+
+.logSteps span {
+  padding: 1.1rem 0.85rem;
+  color: var(--project-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.66rem;
+}
+
+.logSteps span + span {
+  border-left: 1px solid var(--project-border);
+}
+
+/* Purposeful system figures */
+.architectureFigure {
+  min-width: 0;
+  margin: 2.5rem 0 0;
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  overflow: hidden;
+  border: 1px solid var(--project-border);
+  background-color: rgba(16, 32, 51, 0.58);
+  background-image:
+    linear-gradient(var(--project-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--project-border) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.architectureFigureCompact {
+  align-self: stretch;
+  margin: 0;
+}
+
+.clinicalPipeline {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) auto minmax(7.8rem, 1.15fr) auto minmax(6.5rem, 1fr) auto minmax(7rem, 1fr) auto minmax(7.8rem, 1.15fr);
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 16rem;
+}
+
+.pipelineNode {
+  display: flex;
+  min-height: 7.3rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem;
+  border: 1px solid var(--project-border-strong);
+  background: #0b1828;
+}
+
+.pipelineNode span {
+  margin-bottom: auto;
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.61rem;
+}
+
+.pipelineNode strong {
+  color: var(--project-ink);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.pipelineNode small {
+  margin-top: 0.35rem;
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.56rem;
+  line-height: 1.35;
+}
+
+.pipelineNodeAccent {
+  border-color: rgba(243, 223, 139, 0.45);
+  background: rgba(243, 223, 139, 0.08);
+}
+
+.flowArrow {
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+}
+
+.retrievalFork {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.retrievalFork .pipelineNode {
+  min-height: 5.4rem;
+}
+
+.figureCaption {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  color: var(--project-muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.figureCaption span {
+  flex: 0 0 auto;
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+}
+
+.videoTimeline {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 13rem;
+}
+
+.timelineBase {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2;
+}
+
+.timelineBoundary {
+  stroke: var(--project-accent);
+  stroke-dasharray: 3 4;
+  stroke-width: 1.5;
+}
+
+.timelineCandidate {
+  fill: #77869a;
+}
+
+.timelineSelected {
+  fill: var(--project-accent);
+  stroke: #0b1828;
+  stroke-width: 4;
+}
+
+.timelineLabel,
+.timelineOutputText {
+  fill: var(--project-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.timelineGuide {
+  fill: none;
+  stroke: rgba(243, 223, 139, 0.55);
+  stroke-dasharray: 3 4;
+}
+
+.timelineOutput {
+  fill: #0b1828;
+  stroke: rgba(243, 223, 139, 0.35);
+}
+
+.timelineOutputText {
+  fill: var(--project-ink);
+}
+
+.learningLoop {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learningLoop li {
+  position: relative;
+  display: flex;
+  min-height: 9rem;
+  flex-direction: column;
+  padding: 1rem;
+  border-top: 1px solid var(--project-accent);
+  background: #0b1828;
+}
+
+.learningLoop li > span {
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.62rem;
+}
+
+.learningLoop strong {
+  margin-top: auto;
+  color: var(--project-ink);
+  font-size: 0.9rem;
+}
+
+.learningLoop small {
+  margin-top: 0.35rem;
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.57rem;
+  line-height: 1.45;
+}
+
+.learningLoop b {
+  position: absolute;
+  top: 50%;
+  right: -0.8rem;
+  z-index: 1;
+  color: var(--project-accent);
+  font-weight: 400;
+}
+
+.learningFeedback {
+  margin-top: 1rem;
+  color: var(--project-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.64rem;
+}
+
+.learningFeedback span {
+  margin-right: 0.65rem;
+  color: var(--project-accent);
+  font-size: 1rem;
+}
+
+/* Detail route */
+.projectCaseStudy {
+  padding-block: 2.5rem 8rem;
+}
+
+.caseStudyHeader {
+  padding-block: clamp(2.5rem, 8vw, 7rem) clamp(3.5rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--project-border-strong);
+}
+
+.breadcrumbs {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.68rem;
+}
+
+.breadcrumbs a {
+  color: var(--project-muted);
+  text-underline-offset: 0.25em;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible {
+  color: var(--project-accent);
+}
+
+.caseStudyTitleRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4rem;
+  align-items: end;
+}
+
+.caseStudyTitleRow h1 {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--project-ink);
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 560;
+  letter-spacing: -0.064em;
+  line-height: 0.95;
+}
+
+.caseStudyDates {
+  display: grid;
+  min-width: 10rem;
+  gap: 1.3rem;
+  margin: 0;
+  padding: 0 0 0.65rem 1.5rem;
+  border-left: 1px solid var(--project-border);
+}
+
+.caseStudySummary {
+  max-width: 68ch;
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+  color: var(--project-muted);
+  font-size: clamp(1.12rem, 1.75vw, 1.35rem);
+  line-height: 1.7;
+}
+
+.caseStudyTechnology {
+  margin-top: 2rem;
+}
+
+.researchQuestion {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--project-border-strong);
+}
+
+.sectionNumber {
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.researchQuestion h2,
+.sectionHeader h2,
+.methodNote h2,
+.relatedWriting h2 {
+  margin: 0;
+  color: var(--project-ink);
+  font-size: clamp(1.9rem, 3.7vw, 3.65rem);
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.researchQuestion p {
+  max-width: 56ch;
+  margin: 1.5rem 0 0;
+  color: var(--project-ink);
+  font-size: clamp(1.25rem, 2.35vw, 2rem);
+  line-height: 1.52;
+}
+
+.caseStudySection {
+  min-width: 0;
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--project-border-strong);
+}
+
+.sectionHeader {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.sectionHeader p {
+  margin: 0 0 0.65rem;
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stageLedger {
+  margin: 3rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--project-border);
+  list-style: none;
+}
+
+.stageLedger > li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) minmax(13rem, 0.44fr);
+  gap: 2rem;
+  align-items: start;
+  padding-block: 1.65rem;
+  border-bottom: 1px solid var(--project-border);
+}
+
+.stageLedger > li > span,
+.constraintList span,
+.failureLedger article > span,
+.experimentQueue span {
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.65rem;
+}
+
+.stageLedger h3,
+.failureLedger h3 {
+  margin: 0;
+  color: var(--project-ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.stageLedger p {
+  max-width: 63ch;
+  margin: 0.55rem 0 0;
+  color: var(--project-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.stageLedger dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.stageLedger dl div {
+  min-width: 0;
+}
+
+.stageLedger dt {
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.57rem;
+  text-transform: uppercase;
+}
+
+.stageLedger dd {
+  margin: 0.28rem 0 0;
+  overflow-wrap: anywhere;
+  color: var(--project-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.67rem;
+  line-height: 1.45;
+}
+
+.caseStudySplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.38fr);
+  gap: clamp(3rem, 8vw, 8rem);
+  border-bottom: 1px solid var(--project-border-strong);
+}
+
+.caseStudySplit .caseStudySection {
+  border: 0;
+}
+
+.constraintList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--project-border);
+  list-style: none;
+}
+
+.constraintList li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--project-border);
+}
+
+.constraintList p {
+  margin: 0;
+  color: var(--project-muted);
+  line-height: 1.65;
+}
+
+.methodNote {
+  align-self: start;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding: 1.5rem 0 1.5rem 1.5rem;
+  border-left: 1px solid var(--project-accent);
+}
+
+.methodNote h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+.methodNote > p:last-child {
+  margin: 1rem 0 0;
+  color: var(--project-muted);
+  font-size: 0.91rem;
+  line-height: 1.68;
+}
+
+.resultsNotice {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.5fr) minmax(0, 1fr);
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  padding: 1.3rem 1.5rem;
+  border-left: 2px solid var(--project-accent);
+  background: rgba(243, 223, 139, 0.07);
+}
+
+.resultsNotice strong {
+  color: var(--project-ink);
+  font-size: 0.92rem;
+}
+
+.resultsNotice p {
+  margin: 0;
+  color: var(--project-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.resultsLedger {
+  margin: 0;
+  border-top: 1px solid var(--project-border);
+}
+
+.resultsLedger > div {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.38fr) minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--project-border);
+}
+
+.resultsLedger dt {
+  display: flex;
+  gap: 1rem;
+  color: var(--project-ink);
+  font-weight: 600;
+}
+
+.resultsLedger dt span,
+.resultsLedger dd > span {
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.62rem;
+  font-weight: 400;
+}
+
+.resultsLedger dd {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.35fr) minmax(5rem, 0.18fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: baseline;
+  margin: 0;
+}
+
+.resultsLedger dd strong {
+  color: var(--project-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.78rem;
+}
+
+.resultsLedger dd p {
+  margin: 0;
+  color: var(--project-muted);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.failureLedger {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--project-border);
+  border-left: 1px solid var(--project-border);
+}
+
+.failureLedger article {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  border-right: 1px solid var(--project-border);
+  border-bottom: 1px solid var(--project-border);
+}
+
+.failureLedger h3,
+.failureLedger article > p,
+.failureLedger article > div {
+  grid-column: 2;
+}
+
+.failureLedger article > p {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--project-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.failureLedger article > div {
+  padding-top: 1rem;
+  border-top: 1px solid var(--project-border);
+}
+
+.failureLedger article > div strong {
+  color: var(--project-accent);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.failureLedger article > div p {
+  margin: 0.45rem 0 0;
+  color: var(--project-ink);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.learningNextGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 7vw, 7rem);
+  border-bottom: 1px solid var(--project-border-strong);
+}
+
+.learningNextGrid .caseStudySection {
+  border: 0;
+}
+
+.lessonList,
+.experimentQueue {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--project-border);
+  list-style: none;
+}
+
+.lessonList li {
+  position: relative;
+  padding: 1.15rem 0 1.15rem 1.8rem;
+  border-bottom: 1px solid var(--project-border);
+  color: var(--project-muted);
+  line-height: 1.62;
+}
+
+.lessonList li::before {
+  position: absolute;
+  left: 0;
+  content: "∴";
+  color: var(--project-accent);
+  font-family: Georgia, serif;
+}
+
+.experimentQueue li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--project-border);
+  color: var(--project-muted);
+  line-height: 1.62;
+}
+
+.relatedWriting {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.34fr) minmax(0, 1fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--project-border-strong);
+}
+
+.relatedWriting h2 {
+  margin-top: 0.8rem;
+}
+
+.relatedWriting ol {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--project-border);
+  list-style: none;
+}
+
+.relatedWriting li {
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--project-border);
+}
+
+.relatedWriting a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: var(--project-ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.relatedWriting a span:last-child {
+  color: var(--project-accent);
+}
+
+.relatedWriting a:hover span:first-child,
+.relatedWriting a:focus-visible span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.relatedWriting li p {
+  max-width: 60ch;
+  margin: 0.55rem 0 0;
+  color: var(--project-muted);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+.projectPagination {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--project-border);
+}
+
+.projectPagination > a {
+  display: flex;
+  min-height: 8rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--background, #06111f);
+  color: var(--project-ink);
+  text-decoration: none;
+}
+
+.projectPagination > a:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.projectPagination a > span {
+  margin-bottom: 0.65rem;
+  color: var(--project-subtle);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.projectPagination a strong {
+  font-size: 1rem;
+}
+
+.projectPagination a:hover,
+.projectPagination a:focus-visible {
+  background: rgba(243, 223, 139, 0.06);
+  color: var(--project-accent);
+}
+
+@media (max-width: 1120px) {
+  .featuredProject,
+  .secondaryProject {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredQuestion {
+    grid-column: auto;
+  }
+
+  .featuredProject .architectureFigure {
+    grid-row: 2;
+  }
+
+  .clinicalPipeline {
+    min-height: 13rem;
+  }
+
+  .caseStudySplit {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .methodNote {
+    max-width: 36rem;
+    margin: 0 0 4rem 5.5rem;
+  }
+
+  .resultsLedger dd {
+    grid-template-columns: 8rem 5rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .projectsPage,
+  .projectCaseStudy {
+    width: min(100% - 32px, 1240px);
+  }
+
+  .projectsIntroduction {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .projectsIntroduction h1 {
+    font-size: clamp(3.2rem, 16vw, 5.5rem);
+  }
+
+  .featuredProject,
+  .secondaryProject {
+    gap: 2.5rem;
+  }
+
+  .projectIndexFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .projectIndexFooter .technologyLine {
+    display: none;
+  }
+
+  .logProject {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .logProjectBody {
+    padding: 2rem 1.3rem;
+  }
+
+  .logSteps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .logSteps span:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--project-border);
+  }
+
+  .logSteps span:nth-child(4) {
+    border-top: 1px solid var(--project-border);
+  }
+
+  .clinicalPipeline {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .flowArrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .pipelineNode {
+    min-height: 5.7rem;
+  }
+
+  .retrievalFork {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .learningLoop {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .learningLoop li:nth-child(2) b {
+    top: auto;
+    right: auto;
+    bottom: -1rem;
+    left: 50%;
+  }
+
+  .learningLoop li:nth-child(3) b {
+    display: none;
+  }
+
+  .caseStudyTitleRow {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .caseStudyDates {
+    grid-template-columns: 1fr 1fr;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--project-border);
+    border-left: 0;
+  }
+
+  .researchQuestion,
+  .sectionHeader {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .stageLedger > li {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .stageLedger dl {
+    grid-column: 2;
+  }
+
+  .methodNote {
+    margin-left: 3rem;
+  }
+
+  .resultsNotice,
+  .resultsLedger > div,
+  .resultsLedger dd {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .resultsLedger dd {
+    padding-left: 0;
+  }
+
+  .failureLedger,
+  .learningNextGrid,
+  .relatedWriting {
+    grid-template-columns: 1fr;
+  }
+
+  .failureLedger article {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+  }
+
+  .learningNextGrid {
+    gap: 0;
+  }
+
+  .learningNextGrid .caseStudySection:first-child {
+    border-bottom: 1px solid var(--project-border-strong);
+  }
+
+  .relatedWriting {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .projectsPage,
+  .projectCaseStudy {
+    width: min(100% - 24px, 1240px);
+  }
+
+  .projectsPage {
+    padding-top: 3.5rem;
+  }
+
+  .projectHeading h2,
+  .logProject h2 {
+    font-size: 2.15rem;
+  }
+
+  .statusLine time {
+    width: 100%;
+    padding-left: 1.05rem;
+  }
+
+  .statusLine time::before {
+    display: none;
+  }
+
+  .architectureFigure {
+    padding: 1rem;
+  }
+
+  .figureCaption {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .videoTimeline {
+    width: 41rem;
+    max-width: none;
+    min-height: 0;
+  }
+
+  .architectureFigure:has(.videoTimeline) {
+    overflow-x: auto;
+  }
+
+  .logProject {
+    grid-template-columns: 1fr;
+  }
+
+  .logRail {
+    display: none;
+  }
+
+  .logProjectBody {
+    padding-inline: 0;
+  }
+
+  .learningLoop {
+    gap: 0.65rem;
+  }
+
+  .learningLoop li {
+    min-height: 7.8rem;
+  }
+
+  .caseStudyTitleRow h1 {
+    font-size: clamp(2.75rem, 14vw, 4rem);
+  }
+
+  .researchQuestion {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .researchQuestion p {
+    font-size: 1.25rem;
+  }
+
+  .methodNote {
+    margin-left: 0;
+  }
+
+  .resultsLedger dt {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .failureLedger {
+    border-left: 0;
+  }
+
+  .failureLedger article {
+    padding-inline: 0;
+    border-right: 0;
+  }
+
+  .projectPagination {
+    grid-template-columns: 1fr;
+  }
+
+  .projectPagination > a:last-child {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectHeading a,
+  .logProject a,
+  .textLink,
+  .projectPagination a {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

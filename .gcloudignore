@@ -1,0 +1,11 @@
+.gcloudignore
+.git
+node_modules
+.next
+.vinext
+.wrangler
+dist
+artifacts
+test-results
+.env*
+npm-debug.log*

@@ -1,0 +1,669 @@
+.root {
+  --lab-ink: var(--foreground, #f7f8f2);
+  --lab-muted: var(--foreground-muted, #aab6c5);
+  --lab-subtle: var(--foreground-subtle, #77869a);
+  --lab-accent: var(--accent, #f3df8b);
+  --lab-accent-strong: var(--accent-strong, #ffe69a);
+  --lab-accent-muted: var(--accent-muted, rgba(243, 223, 139, 0.14));
+  --lab-surface: var(--surface, #102033);
+  --lab-surface-soft: var(--surface-soft, #14263a);
+  --lab-elevated: var(--background-elevated, #0b1828);
+  --lab-border: var(--border, rgba(255, 255, 255, 0.1));
+  --lab-border-strong: var(--border-strong, rgba(255, 255, 255, 0.18));
+  background:
+    linear-gradient(var(--lab-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lab-border) 1px, transparent 1px),
+    var(--lab-elevated);
+  background-size: 32px 32px;
+  border: 1px solid var(--lab-border-strong);
+  color: var(--lab-ink);
+  outline: none;
+  overflow: hidden;
+}
+
+.root:focus-visible {
+  box-shadow: 0 0 0 3px var(--lab-accent-muted);
+  border-color: var(--lab-accent);
+}
+
+.header {
+  align-items: start;
+  background: color-mix(in srgb, var(--lab-elevated) 93%, transparent);
+  border-bottom: 1px solid var(--lab-border);
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: clamp(1.35rem, 3vw, 2.3rem);
+}
+
+.kicker,
+.panelIndex,
+.sequenceLabel,
+.axisNote {
+  color: var(--lab-accent);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.header h2 {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+  font-size: clamp(1.75rem, 4vw, 3.2rem);
+  font-weight: 520;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin: 0.65rem 0 0;
+}
+
+.introduction {
+  color: var(--lab-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0.85rem 0 0;
+  max-width: 52ch;
+}
+
+.runState {
+  border-left: 1px solid var(--lab-border-strong);
+  display: grid;
+  gap: 0.4rem;
+  min-width: 9.5rem;
+  padding-left: 1.25rem;
+}
+
+.runState span {
+  color: var(--lab-subtle);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.runState strong {
+  color: var(--lab-accent);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.sequence {
+  align-items: stretch;
+  background: color-mix(in srgb, var(--lab-surface) 92%, transparent);
+  border-bottom: 1px solid var(--lab-border);
+  display: grid;
+  grid-template-columns: 3rem repeat(3, minmax(0, 1fr));
+  padding: 0 clamp(1.35rem, 3vw, 2.3rem);
+}
+
+.sequenceLabel {
+  align-items: center;
+  border-right: 1px solid var(--lab-border);
+  display: flex;
+}
+
+.token {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  justify-content: center;
+  min-height: 4.5rem;
+  padding: 0.7rem clamp(0.65rem, 2vw, 1.25rem);
+}
+
+.token + .token {
+  border-left: 1px solid var(--lab-border);
+}
+
+.token span {
+  font-weight: 600;
+}
+
+.token small,
+.dpTable small {
+  color: var(--lab-subtle);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.progress {
+  background: var(--lab-elevated);
+  display: grid;
+  gap: 0.25rem;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 0.35rem clamp(1.35rem, 3vw, 2.3rem);
+}
+
+.progress span {
+  background: var(--lab-border);
+  height: 2px;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.progress .progressComplete {
+  background: color-mix(in srgb, var(--lab-accent) 48%, transparent);
+}
+
+.progress .progressCurrent {
+  background: var(--lab-accent);
+  transform: scaleY(2);
+}
+
+.workbench {
+  background: color-mix(in srgb, var(--lab-elevated) 94%, transparent);
+  border-bottom: 1px solid var(--lab-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(20rem, 0.88fr);
+}
+
+.scorePanel,
+.transitionPanel {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.scorePanel {
+  border-right: 1px solid var(--lab-border);
+}
+
+.panelHeading,
+.decoderHeading {
+  align-items: end;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.panelHeading h3,
+.decoderHeading h3 {
+  font-size: 1.05rem;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  margin: 0.35rem 0 0;
+}
+
+.presetControl {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.presetControl > span {
+  color: var(--lab-subtle);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.presetControl select {
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--lab-accent) 50%)
+      calc(100% - 0.8rem) 50% / 0.35rem 0.35rem no-repeat,
+    var(--lab-surface);
+  border: 1px solid var(--lab-border-strong);
+  border-radius: 2px;
+  color: var(--lab-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  min-height: 2.45rem;
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+}
+
+.presetControl select:focus-visible,
+.scoreTable input:focus-visible,
+.controls button:focus-visible,
+.dpViewport:focus-visible {
+  border-color: var(--lab-accent);
+  box-shadow: 0 0 0 3px var(--lab-accent-muted);
+  outline: none;
+}
+
+.presetNote {
+  color: var(--lab-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin: 0.8rem 0 1rem;
+}
+
+.axisNote {
+  color: var(--lab-subtle);
+  letter-spacing: 0.05em;
+}
+
+.tableViewport,
+.dpViewport {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-color: var(--lab-border-strong) transparent;
+}
+
+.scoreTable {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  min-width: 31rem;
+  width: 100%;
+}
+
+.transitionTable {
+  min-width: 28rem;
+  margin-top: 2.3rem;
+}
+
+.scoreTable th,
+.scoreTable td {
+  border: 1px solid var(--lab-border);
+  height: 2.8rem;
+  padding: 0.25rem;
+  text-align: center;
+}
+
+.scoreTable th {
+  color: var(--lab-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.scoreTable tbody th {
+  color: var(--lab-ink);
+  padding-inline: 0.75rem;
+  text-align: left;
+}
+
+.scoreTable input {
+  appearance: textfield;
+  background: var(--lab-surface);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--lab-ink);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  height: 2rem;
+  max-width: 4.5rem;
+  text-align: center;
+  width: 100%;
+}
+
+.scoreTable input::-webkit-inner-spin-button,
+.scoreTable input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.fixedScore {
+  color: var(--lab-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+}
+
+.decoder {
+  background: color-mix(in srgb, var(--lab-surface) 95%, transparent);
+  border-bottom: 1px solid var(--lab-border);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.decoderHeading {
+  margin-bottom: 1rem;
+}
+
+.decoderHeading code {
+  color: var(--lab-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: clamp(0.64rem, 1.2vw, 0.75rem);
+  white-space: nowrap;
+}
+
+.dpViewport {
+  border: 1px solid var(--lab-border);
+}
+
+.dpTable {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  min-width: 43rem;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.dpTable th,
+.dpTable td {
+  border-bottom: 1px solid var(--lab-border);
+  border-right: 1px solid var(--lab-border);
+}
+
+.dpTable thead th {
+  background: var(--lab-elevated);
+  color: var(--lab-muted);
+  height: 3.2rem;
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+}
+
+.dpTable thead th:not(:first-child) {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dpTable thead .activeColumn {
+  background: var(--lab-accent-muted);
+  color: var(--lab-accent-strong);
+}
+
+.dpTable thead th span,
+.dpTable tbody th span {
+  display: block;
+  font-size: 0.78rem;
+}
+
+.dpTable thead th:first-child,
+.dpTable tbody th {
+  width: 8.25rem;
+}
+
+.dpTable tbody th {
+  background: var(--lab-elevated);
+  color: var(--lab-ink);
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+}
+
+.dpTable tbody td {
+  background: color-mix(in srgb, var(--lab-surface) 84%, transparent);
+  height: 5.3rem;
+  min-width: 10rem;
+  padding: 0.45rem;
+  position: relative;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.dpTable tbody .pendingCell {
+  background:
+    linear-gradient(
+      135deg,
+      transparent 48%,
+      color-mix(in srgb, var(--lab-border) 45%, transparent) 49%,
+      color-mix(in srgb, var(--lab-border) 45%, transparent) 51%,
+      transparent 52%
+    ),
+    color-mix(in srgb, var(--lab-elevated) 92%, transparent);
+}
+
+.dpTable tbody .currentCell {
+  background: color-mix(in srgb, var(--lab-accent-muted) 68%, var(--lab-surface));
+  box-shadow: inset 0 2px var(--lab-accent);
+}
+
+.dpTable tbody .optimalCell {
+  background: color-mix(in srgb, var(--lab-accent-muted) 92%, var(--lab-surface));
+  box-shadow: inset 3px 0 var(--lab-accent);
+}
+
+.cellContent {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  justify-content: center;
+  min-height: 4.25rem;
+  padding: 0.35rem 0.55rem;
+}
+
+.cellContent strong {
+  font-family: var(--font-mono, monospace);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.backpointer {
+  color: var(--lab-subtle);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+}
+
+.pathMarker {
+  border: 1px solid color-mix(in srgb, var(--lab-accent) 55%, transparent);
+  color: var(--lab-accent-strong);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.56rem;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  padding: 0.25rem 0.35rem;
+  position: absolute;
+  right: 0.45rem;
+  text-transform: uppercase;
+  top: 0.45rem;
+}
+
+.pendingMark {
+  color: var(--lab-subtle);
+  display: block;
+  text-align: center;
+}
+
+.explanation {
+  align-items: start;
+  background: color-mix(in srgb, var(--lab-elevated) 95%, transparent);
+  border-bottom: 1px solid var(--lab-border);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  min-height: 6.5rem;
+  padding: 1.25rem clamp(1.35rem, 3vw, 2rem);
+}
+
+.explanationIndex {
+  color: var(--lab-accent);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  padding-top: 0.1rem;
+}
+
+.explanation strong {
+  font-size: 0.9rem;
+}
+
+.explanation p {
+  color: var(--lab-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  margin: 0.35rem 0 0;
+  max-width: 80ch;
+}
+
+.controls {
+  align-items: center;
+  background: color-mix(in srgb, var(--lab-surface) 96%, transparent);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1rem clamp(1.35rem, 3vw, 2rem);
+}
+
+.controlGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.controls button {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--lab-border-strong);
+  border-radius: 2px;
+  color: var(--lab-ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  gap: 0.45rem;
+  justify-content: center;
+  min-height: 2.65rem;
+  padding: 0.6rem 0.85rem;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    color 150ms ease, transform 150ms ease;
+}
+
+.controls button:hover:not(:disabled) {
+  background: var(--lab-accent-muted);
+  border-color: color-mix(in srgb, var(--lab-accent) 60%, transparent);
+  color: var(--lab-accent-strong);
+  transform: translateY(-1px);
+}
+
+.controls .primaryControl {
+  background: var(--lab-accent);
+  border-color: var(--lab-accent);
+  color: #121a23;
+}
+
+.controls .primaryControl:hover:not(:disabled) {
+  background: var(--lab-accent-strong);
+  color: #121a23;
+}
+
+.controls .resetControl {
+  color: var(--lab-muted);
+}
+
+.controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.36;
+}
+
+.controls p {
+  color: var(--lab-subtle);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.63rem;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 34ch;
+  text-align: right;
+}
+
+.srOnly {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (max-width: 900px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scorePanel {
+    border-bottom: 1px solid var(--lab-border);
+    border-right: 0;
+  }
+
+  .transitionTable {
+    margin-top: 1rem;
+  }
+
+  .controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .controls p {
+    text-align: left;
+  }
+}
+
+@media (max-width: 620px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .runState {
+    border-left: 0;
+    border-top: 1px solid var(--lab-border);
+    grid-template-columns: auto 1fr;
+    min-width: 0;
+    padding-left: 0;
+    padding-top: 0.9rem;
+  }
+
+  .runState strong {
+    text-align: right;
+  }
+
+  .sequence {
+    grid-template-columns: 1.8rem repeat(3, minmax(0, 1fr));
+    padding-inline: 1rem;
+  }
+
+  .token {
+    min-height: 3.9rem;
+    overflow: hidden;
+    padding-inline: 0.55rem;
+  }
+
+  .token span {
+    font-size: 0.76rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .panelHeading,
+  .decoderHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .presetControl {
+    align-items: flex-start;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .presetControl select {
+    width: 100%;
+  }
+
+  .decoderHeading code {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+  }
+
+  .controlGroup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .controls button {
+    width: 100%;
+  }
+
+  .explanation {
+    grid-template-columns: 1.8rem minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .controls button:hover:not(:disabled),
+  .progress .progressCurrent {
+    transform: none;
+  }
+}

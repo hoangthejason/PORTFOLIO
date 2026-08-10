@@ -1,0 +1,232 @@
+.cvPage {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(5rem, 10vw, 9rem) 0 7rem;
+}
+
+.hero,
+.section,
+.achievementNote {
+  border-top: 1px solid var(--line-strong);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 0.7fr minmax(0, 2fr) minmax(15rem, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 1rem 0 clamp(3rem, 7vw, 6rem);
+}
+
+.heroIndex,
+.sectionHeader > span,
+.achievementNote > div > span {
+  color: var(--ink-muted);
+  font: 0.68rem/1 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+}
+
+.heroIndex {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.eyebrow,
+.sectionHeader p {
+  margin: 0 0 0.85rem;
+  color: var(--accent);
+  font: 0.72rem/1.4 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.sectionHeader h2,
+.achievementNote h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.hero h1 {
+  max-width: 9ch;
+  font-size: clamp(3.1rem, 7vw, 6.8rem);
+  line-height: 0.92;
+}
+
+.heroCopy > p:last-child {
+  max-width: 48ch;
+  margin: 1.5rem 0 0;
+  color: var(--ink-muted);
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+.contact {
+  align-self: end;
+  margin: 0;
+}
+
+.contact > div {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact dt {
+  margin-bottom: 0.35rem;
+  color: var(--ink-muted);
+  font: 0.68rem/1.2 var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact a,
+.projectList a,
+.writingList a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact a:hover,
+.projectList h3 a:hover,
+.writingList a:hover {
+  color: var(--accent);
+}
+
+.section {
+  padding: clamp(2.3rem, 5vw, 4.2rem) 0;
+}
+
+.sectionHeader {
+  display: grid;
+  grid-template-columns: 0.7fr 2.9fr;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding-bottom: 2.3rem;
+}
+
+.sectionHeader h2,
+.achievementNote h2 {
+  font-size: clamp(1.75rem, 3.5vw, 3.1rem);
+  line-height: 1;
+}
+
+.projectList,
+.writingList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projectList li {
+  display: grid;
+  grid-template-columns: 0.7fr minmax(0, 2.9fr) auto;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.projectList > li > span,
+.writingList time,
+.writingList span {
+  color: var(--ink-muted);
+  font: 0.72rem/1.4 var(--font-mono), monospace;
+}
+
+.projectList p {
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.projectList div > p:first-child {
+  margin-bottom: 0.6rem;
+  color: var(--accent);
+  font: 0.7rem/1.3 var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.projectList h3 {
+  margin: 0 0 0.65rem;
+  font: 500 clamp(1.25rem, 2.5vw, 1.8rem) / 1.1 var(--font-heading), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.projectList > li > a {
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+.writingList li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 2.2fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.writingList a {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.3;
+}
+
+.achievementNote {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  gap: clamp(2rem, 9vw, 9rem);
+  padding: clamp(2.5rem, 6vw, 5rem) 0 0;
+}
+
+.achievementNote h2 {
+  max-width: 12ch;
+  margin-top: 0.7rem;
+}
+
+.achievementNote > p {
+  max-width: 43ch;
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 780px) {
+  .cvPage {
+    width: min(100% - 1.25rem, 1180px);
+    padding-top: 4rem;
+  }
+
+  .hero,
+  .achievementNote {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    gap: 2rem;
+  }
+
+  .contact {
+    max-width: 28rem;
+  }
+
+  .sectionHeader,
+  .projectList li {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .projectList > li > a {
+    display: none;
+  }
+
+  .writingList li {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
