@@ -1,328 +1,352 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+
 import { HeroComputation } from "@/components/home/hero-computation";
 import { getAllBlogPostSummaries } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
+import { getAllProjects } from "@/lib/projects";
 import { siteConfig } from "@/lib/site-config";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = createMetadata({
-  title: "AI, mathematics, and systems",
+  title: "AI researcher and engineer",
   description:
-    "Hoàng is a computer science student studying intelligence through mathematical foundations, careful implementations, and technical experiments.",
+    "Hoàng builds and studies intelligent systems across biomedical NLP, information retrieval, video understanding, and mathematical foundations.",
   path: "/",
 });
 
-const focusAreas = [
+const researchAreas = [
+  ["01", "Biomedical NLP", "Turning noisy clinical language into structured, inspectable knowledge."],
+  ["02", "Information Retrieval", "Combining lexical recall, learned representations, and careful reranking."],
+  ["03", "Representation Learning", "Studying the geometry that makes retrieval and prediction useful."],
+  ["04", "Video Understanding", "Finding temporal structure and representative moments in long POV footage."],
+  ["05", "Mathematical Foundations", "Deriving the probability, optimization, and linear algebra beneath models."],
+  ["06", "Algorithms", "Implementing small reference systems until every state transition is visible."],
+] as const;
+
+const capabilityGroups = [
   {
-    index: "01",
-    title: "Biomedical NLP",
-    note: "Structured extraction from noisy clinical language",
-    axis: "language × medicine",
+    label: "Core",
+    note: "Daily foundations",
+    skills: ["Python", "PyTorch", "Machine learning", "NLP", "Mathematical reasoning"],
   },
   {
-    index: "02",
-    title: "Representation Learning",
-    note: "Useful geometry for retrieval and prediction",
-    axis: "semantics × vectors",
+    label: "Active",
+    note: "Current research",
+    skills: ["Biomedical NLP", "Entity linking", "Information retrieval", "Structured prediction", "Error analysis"],
   },
   {
-    index: "03",
-    title: "Information Retrieval",
-    note: "Lexical, dense, and reranked search systems",
-    axis: "recall × precision",
+    label: "Working",
+    note: "In the build loop",
+    skills: ["Video understanding", "TypeScript", "NumPy", "FFmpeg", "Temporal sampling"],
   },
   {
-    index: "04",
-    title: "Video Understanding",
-    note: "Temporal structure in first-person footage",
-    axis: "frames × events",
+    label: "Exploring",
+    note: "Questions in motion",
+    skills: ["Representation learning", "Multimodal models", "Attention", "Hybrid retrieval", "Evaluation design"],
   },
-  {
-    index: "05",
-    title: "Mathematical Foundations",
-    note: "Probability, optimization, and linear algebra",
-    axis: "theory × intuition",
-  },
-  {
-    index: "06",
-    title: "Algorithms from First Principles",
-    note: "Derive, implement, test, explain",
-    axis: "proof × program",
-  },
-];
+] as const;
 
 const workstreams = [
   {
-    id: "W-01",
-    title: "Biomedical NLP competition pipeline",
-    stage: "integration",
-    milestone: "Unified assertion-aware entity candidates across three ontologies.",
-    next: "Can reranking use assertion and section context without reducing recall?",
+    id: "01",
+    title: "Biomedical NLP",
+    milestone: "Separated recognition, assertion, retrieval, and reranking into inspectable stages.",
+    next: "Where does linking recall fail before the reranker sees the correct concept?",
+    href: "/projects/clinical-entity-recognition-linking",
   },
   {
-    id: "W-02",
-    title: "POV video understanding",
-    stage: "evaluation",
-    milestone: "Shot-aware frame sampling now preserves short visual events.",
-    next: "Which embedding distance best separates redundancy from semantic change?",
+    id: "02",
+    title: "Video Understanding",
+    milestone: "Defined a timestamp-preserving path from shot boundaries to keyframe deduplication.",
+    next: "Can local filtering preserve brief actions near uncertain boundaries?",
+    href: "/projects/pov-video-segmentation-keyframes",
   },
   {
-    id: "W-03",
-    title: "2026 Student AI Olympiad",
-    stage: "foundations",
-    milestone: "Reimplemented sequence decoding and core optimization routines.",
-    next: "How should proof work and implementation drills share one curriculum?",
+    id: "03",
+    title: "Mathematical Foundations",
+    milestone: "Established a derive–implement–interrogate–verify loop for algorithm modules.",
+    next: "Which examples best expose the difference between max-product and sum-product inference?",
+    href: "/projects/ai-algorithms-learning-lab",
   },
-];
+] as const;
+
+function SectionIntro({
+  index,
+  kicker,
+  title,
+  note,
+}: {
+  index: string;
+  kicker: string;
+  title: string;
+  note?: string;
+}) {
+  return (
+    <header className="section-intro">
+      <span className="section-intro__index">{index}</span>
+      <div>
+        <p className="section-kicker">{kicker}</p>
+        <h2>{title}</h2>
+      </div>
+      {note ? <p className="section-intro__note">{note}</p> : null}
+    </header>
+  );
+}
 
 export default function HomePage() {
+  const projects = getAllProjects();
+  const [clinical, video, algorithms] = projects;
   const writing = getAllBlogPostSummaries().slice(0, 4);
 
   return (
     <>
       <section className="home-hero section-shell" aria-labelledby="hero-heading">
         <div className="home-hero__copy">
-          <div className="eyebrow">
-            <span>CS / AI RESEARCH NOTEBOOK</span>
-            <span>HCMC · 2026</span>
+          <div className="hero-dateline">
+            <span>HOÀNG / COMPUTER SCIENCE × AI</span>
+            <span>HCMC · VIETNAM</span>
           </div>
           <h1 id="hero-heading">
-            Studying intelligence through{" "}
-            <em>mathematics, code,</em> and experiments.
+            I build <em>intelligent systems,</em> study how they work, and turn
+            experiments into knowledge.
           </h1>
           <p className="home-hero__lede">
-            I&apos;m Hoàng, a Computer Science student working across natural
-            language processing, machine learning, and the mathematical
-            foundations beneath them. I build systems to understand how they
-            work—and write down what survives contact with data.
+            A Computer Science student working across biomedical language,
+            retrieval, video understanding, and the mathematical foundations
+            beneath machine learning.
           </p>
-          <div className="home-hero__focus">
-            <span>Current focus</span>
-            <p>
-              Assertion-aware clinical entity linking for Vietnamese medical
-              text.
-            </p>
-          </div>
           <div className="home-hero__actions">
-            <Link className="text-link text-link--accent" href="/projects">
-              View projects <ArrowDownRight size={17} aria-hidden="true" />
+            <Link className="action-link action-link--primary" href="#work">
+              Explore my work <ArrowDownRight size={17} aria-hidden="true" />
             </Link>
-            <Link className="text-link" href="/blog">
-              Read the notebook <ArrowUpRight size={17} aria-hidden="true" />
+            <Link className="action-link" href="/blog">
+              Read my notes <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
             <Link
-              className="text-link"
+              className="action-link"
               href={siteConfig.github}
               target="_blank"
               rel="noreferrer"
             >
               GitHub <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <Link className="text-link" href={siteConfig.cv}>
+            <Link className="action-link" href={siteConfig.cv}>
               CV <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
-        <HeroComputation />
-        <div className="hero-scroll-note" aria-hidden="true">
-          <span>SCROLL TO INDEX</span>
-          <i />
+
+        <div className="home-hero__visual">
+          <HeroComputation />
+          <div className="hero-visual-caption">
+            <span>FIG. 00 — REPRESENTATION STUDY</span>
+            <p>Signals enter. Structure emerges. A decision becomes inspectable.</p>
+          </div>
+        </div>
+
+        <div className="hero-current">
+          <span className="hero-current__signal" aria-hidden="true" />
+          <p>Currently studying</p>
+          <strong>Assertion-aware clinical entity linking</strong>
+          <span>Updated 28.07.26</span>
         </div>
       </section>
 
-      <section className="research-index section-shell" aria-labelledby="research-heading">
-        <header className="section-heading">
-          <span className="section-heading__index">I.</span>
-          <div>
-            <p className="section-kicker">Research index</p>
-            <h2 id="research-heading">Questions I keep returning to.</h2>
-          </div>
-          <p>
-            A working map rather than a claim of mastery—subjects connected by
-            representation, inference, and careful evaluation.
-          </p>
-        </header>
+      <section className="selected-work section-shell" id="work" aria-labelledby="work-heading">
+        <SectionIntro
+          index="01"
+          kicker="Selected work"
+          title="Systems are stories about decisions."
+          note="Three active records—each showing the question, architecture, constraints, evidence, and unfinished edge."
+        />
 
-        <div className="research-index__list">
-          {focusAreas.map((area) => (
-            <article className="research-row" key={area.title}>
-              <span className="research-row__index">{area.index}</span>
-              <h3>{area.title}</h3>
-              <p>{area.note}</p>
-              <span className="research-row__axis">{area.axis}</span>
+        <article className="work-feature">
+          <div className="work-feature__identity">
+            <div className="work-meta">
+              <span>{clinical.index} / BIOMEDICAL NLP</span>
+              <span>{clinical.status}</span>
+            </div>
+            <h3>{clinical.title}</h3>
+            <p>{clinical.summary}</p>
+            <ul className="technology-list" aria-label="Technologies">
+              {clinical.technologies.slice(0, 6).map((technology) => (
+                <li key={technology}>{technology}</li>
+              ))}
+            </ul>
+            <Link className="action-link action-link--primary" href={`/projects/${clinical.slug}`}>
+              Explore the case study <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="clinical-story" role="img" aria-label="Clinical entity linking pipeline">
+            <div className="clinical-story__note">
+              <span>INPUT</span>
+              <p>Vietnamese clinical text</p>
+            </div>
+            <div className="clinical-story__pipeline">
+              {[
+                ["01", "Clinical text", "unstructured note"],
+                ["02", "Recognition", "XLM-R + CRF"],
+                ["03", "Assertion", "context state"],
+                ["04", "Retrieval", "lexical ∪ dense"],
+                ["05", "Ontology", "RxNorm / ICD"],
+              ].map(([index, title, note], itemIndex) => (
+                <div className="clinical-stage" key={index}>
+                  <span>{index}</span>
+                  <strong>{title}</strong>
+                  <small>{note}</small>
+                  {itemIndex < 4 ? <i aria-hidden="true" /> : null}
+                </div>
+              ))}
+            </div>
+            <div className="clinical-story__formula">
+              <span>candidate score</span>
+              <strong>s = λ₁s<sub>lex</sub> + λ₂s<sub>dense</sub> + λ₃s<sub>cross</sub></strong>
+            </div>
+          </div>
+        </article>
+
+        <div className="work-pair">
+          <article className="work-secondary">
+            <div className="work-meta">
+              <span>{video.index} / VIDEO UNDERSTANDING</span>
+              <span>{video.status}</span>
+            </div>
+            <div className="video-story" aria-hidden="true">
+              <div className="video-story__frames">
+                {["00:00", "01:42", "03:08", "04:51", "07:16", "09:46"].map((time, index) => (
+                  <span className={index === 2 || index === 4 ? "is-selected" : ""} key={time}>
+                    <i />
+                    <small>{time}</small>
+                  </span>
+                ))}
+              </div>
+              <p>decode → boundaries → sample → embed → deduplicate</p>
+            </div>
+            <h3>{video.title}</h3>
+            <p>{video.summary}</p>
+            <Link className="action-link" href={`/projects/${video.slug}`}>
+              Inspect the pipeline <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </article>
+
+          <article className="work-secondary work-secondary--dark">
+            <div className="work-meta">
+              <span>{algorithms.index} / LEARNING LAB</span>
+              <span>{algorithms.status}</span>
+            </div>
+            <div className="learning-story" aria-hidden="true">
+              {algorithms.architecture.map((stage, index) => (
+                <span key={stage.index}>
+                  <small>{stage.index}</small>
+                  <strong>{stage.title}</strong>
+                  {index < algorithms.architecture.length - 1 ? <i>→</i> : null}
+                </span>
+              ))}
+            </div>
+            <h3>{algorithms.title}</h3>
+            <p>{algorithms.summary}</p>
+            <Link className="action-link" href={`/projects/${algorithms.slug}`}>
+              Open the learning log <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </article>
+        </div>
+      </section>
+
+      <section className="research-section section-shell" aria-labelledby="research-heading">
+        <SectionIntro
+          index="02"
+          kicker="Research areas"
+          title="Questions I keep returning to."
+          note="A map of active interests, not a claim of mastery. The connective tissue is representation, inference, and evaluation."
+        />
+        <div className="research-list">
+          {researchAreas.map(([index, title, description]) => (
+            <article className="research-item" key={index}>
+              <span>{index}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <i aria-hidden="true">↗</i>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="selected-work section-shell" aria-labelledby="projects-heading">
-        <header className="section-heading">
-          <span className="section-heading__index">II.</span>
-          <div>
-            <p className="section-kicker">Selected projects</p>
-            <h2 id="projects-heading">Systems under active examination.</h2>
-          </div>
-          <Link className="section-heading__link" href="/projects">
-            Full project index <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </header>
-
-        <article className="project-feature">
-          <div className="project-feature__copy">
-            <div className="project-meta">
-              <span>01 / PRIMARY STUDY</span>
-              <span className="status-mark">ACTIVE RESEARCH</span>
-            </div>
-            <h3>Clinical Entity Recognition and Linking Pipeline</h3>
-            <p className="project-feature__summary">
-              A Vietnamese clinical NLP pipeline combining named entity
-              recognition, assertion handling, and zero-shot linking to RxNorm
-              and ICD—designed as a sequence of inspectable decisions.
-            </p>
-            <ul className="tech-line" aria-label="Technologies">
-              <li>XLM-R</li>
-              <li>CRF</li>
-              <li>BM25</li>
-              <li>dense retrieval</li>
-              <li>reranking</li>
-            </ul>
-            <Link
-              className="text-link text-link--accent"
-              href="/projects/clinical-entity-recognition-linking"
-            >
-              Examine the system <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="pipeline-diagram" role="img" aria-label="Clinical NLP pipeline architecture">
-            <div className="pipeline-diagram__label">
-              <span>FIG. 01</span>
-              <span>ENTITY RESOLUTION PIPELINE</span>
-            </div>
-            <div className="pipeline-track">
-              <div className="pipeline-node pipeline-node--source">
-                <span>01</span>
-                <strong>Clinical text</strong>
-                <small>vi / unstructured</small>
+      <section className="capabilities-section section-shell" aria-labelledby="capabilities-heading">
+        <SectionIntro
+          index="03"
+          kicker="Capabilities"
+          title="A working vocabulary, not a scorecard."
+          note="Tools and methods grouped by how closely they sit to the current work. No invented proficiency percentages."
+        />
+        <div className="capability-grid">
+          {capabilityGroups.map((group, index) => (
+            <article key={group.label}>
+              <div>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <p>{group.note}</p>
               </div>
-              <div className="pipeline-edge" aria-hidden="true">
-                <i />
-              </div>
-              <div className="pipeline-node">
-                <span>02</span>
-                <strong>XLM-R + CRF</strong>
-                <small>span extraction</small>
-              </div>
-              <div className="pipeline-edge" aria-hidden="true">
-                <i />
-              </div>
-              <div className="pipeline-node pipeline-node--split">
-                <span>03</span>
-                <strong>Hybrid recall</strong>
-                <small>lexical ∪ dense</small>
-              </div>
-              <div className="pipeline-edge" aria-hidden="true">
-                <i />
-              </div>
-              <div className="pipeline-node pipeline-node--result">
-                <span>04</span>
-                <strong>Ontology ID</strong>
-                <small>RxNorm / ICD</small>
-              </div>
-            </div>
-            <div className="pipeline-formula">
-              <span>c* = arg max</span>
-              <span>λ₁s<sub>lex</sub> + λ₂s<sub>dense</sub> + λ₃s<sub>cross</sub></span>
-            </div>
-          </div>
-        </article>
-
-        <div className="project-secondary-grid">
-          <article className="project-secondary">
-            <div className="project-meta">
-              <span>02 / EXPERIMENT</span>
-              <span>VIDEO UNDERSTANDING</span>
-            </div>
-            <div className="shot-timeline" aria-hidden="true">
-              <div className="shot-timeline__scale">
-                <span>00:00</span>
-                <span>04:12</span>
-                <span>09:46</span>
-              </div>
-              <div className="shot-timeline__frames">
-                {[34, 18, 42, 27, 51, 23, 38, 16].map((height, index) => (
-                  <i key={index} style={{ height: `${height}px` }} />
-                ))}
-              </div>
-              <div className="shot-timeline__cuts">
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-            <h3>POV Video Segmentation and Keyframe Selection</h3>
-            <p>
-              Shot-aware processing with TransNetV2, FFmpeg, SigLIP2
-              embeddings, and cosine-based frame deduplication.
-            </p>
-            <Link className="text-link" href="/projects/pov-video-segmentation-keyframes">
-              View experiment <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </article>
-
-          <article className="project-log">
-            <div className="project-meta">
-              <span>03 / RESEARCH LOG</span>
-              <span>ONGOING</span>
-            </div>
-            <h3>AI Algorithms Learning Laboratory</h3>
-            <p>
-              Mathematical derivations, implementations from scratch, visual
-              explanations, and training toward the Vietnamese Student AI
-              Olympiad.
-            </p>
-            <ol>
-              <li>
-                <span>completed</span>
-                <strong>Linear models &amp; optimization</strong>
-              </li>
-              <li>
-                <span>in review</span>
-                <strong>Sequence models &amp; decoding</strong>
-              </li>
-              <li>
-                <span>next</span>
-                <strong>Attention from matrix operations</strong>
-              </li>
-            </ol>
-            <Link className="text-link" href="/projects/ai-algorithms-learning-lab">
-              Open learning log <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </article>
+              <h3>{group.label}</h3>
+              <ul>
+                {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="writing-index section-shell" aria-labelledby="writing-heading">
-        <header className="section-heading">
-          <span className="section-heading__index">III.</span>
-          <div>
-            <p className="section-kicker">Recent technical writing</p>
-            <h2 id="writing-heading">Derivations, failures, and field notes.</h2>
+      <section className="lab-section" aria-labelledby="lab-heading">
+        <div className="section-shell lab-section__inner">
+          <div className="lab-copy">
+            <span className="section-intro__index">04</span>
+            <p className="section-kicker">The lab</p>
+            <h2 id="lab-heading">Inspect the decision, not only the output.</h2>
+            <p>
+              Small interactive instruments for structured prediction, retrieval,
+              and video understanding—built to expose the internal state rather than
+              hide it behind a polished demo.
+            </p>
+            <Link className="action-link action-link--primary" href="/lab">
+              Enter the lab <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
           </div>
-          <Link className="section-heading__link" href="/blog">
-            Browse all notes <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </header>
+          <div className="lab-preview" role="img" aria-label="Viterbi decoding score lattice preview">
+            <div className="lab-preview__top">
+              <span>INSTRUMENT 01</span>
+              <span className="live-mark">RUNNABLE</span>
+            </div>
+            <div className="lab-matrix">
+              {[0, 1, 2, 3].map((column) => (
+                <div key={column}>
+                  <span>x<sub>{column + 1}</sub></span>
+                  {[0, 1, 2].map((row) => (
+                    <i className={(column + row) % 3 === 0 ? "is-path" : ""} key={row}>
+                      {(0.42 + column * 0.31 + row * 0.17).toFixed(2)}
+                    </i>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="lab-preview__bottom">
+              <span>δ<sub>t</sub>(j) = max<sub>i</sub>[δ<sub>t−1</sub>(i) + A<sub>ij</sub>] + s<sub>t</sub>(j)</span>
+              <span>STEP 04 / 04</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <section className="writing-section section-shell" aria-labelledby="writing-heading">
+        <SectionIntro
+          index="05"
+          kicker="Technical writing"
+          title="Ideas become clearer when they survive an explanation."
+        />
         <div className="writing-list">
           {writing.map((post, index) => (
             <Link className="writing-entry" href={`/blog/${post.slug}`} key={post.slug}>
-              <span className="writing-entry__index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <span className="writing-entry__index">{String(index + 1).padStart(2, "0")}</span>
               <div className="writing-entry__main">
                 <h3>{post.title}</h3>
                 <p>{post.question}</p>
@@ -336,45 +360,81 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+        <Link className="action-link writing-section__link" href="/blog">
+          Browse all notes <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
       </section>
 
-      <section className="current-focus section-shell" aria-labelledby="focus-heading">
-        <header className="section-heading">
-          <span className="section-heading__index">IV.</span>
-          <div>
-            <p className="section-kicker">Current focus</p>
-            <h2 id="focus-heading">The workbench, July 2026.</h2>
-          </div>
-          <p>
-            Small enough to be honest, current enough to be useful. See the
-            complete record on the Now page.
+      <section className="about-section section-shell" aria-labelledby="about-heading">
+        <div className="about-section__title">
+          <span className="section-intro__index">06</span>
+          <p className="section-kicker">About</p>
+          <h2 id="about-heading">Learning by making the hidden steps visible.</h2>
+        </div>
+        <div className="about-section__copy">
+          <p className="about-section__lead">
+            I&apos;m Hoàng, a Computer Science student focused on artificial
+            intelligence, natural language processing, machine learning, and the
+            mathematics underneath them.
           </p>
-        </header>
+          <p>
+            This portfolio is also a working record: systems I am building,
+            explanations I needed in order to understand them, and experiments
+            whose conclusions are still allowed to change.
+          </p>
+          <Link className="action-link" href="/about">
+            More about how I work <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="about-method" aria-label="Working method">
+          {['question', 'model', 'test', 'revision'].map((step, index) => (
+            <span key={step}><small>0{index + 1}</small>{step}</span>
+          ))}
+        </div>
+      </section>
 
-        <div className="workstream-list">
+      <section className="now-section section-shell" aria-labelledby="now-heading">
+        <SectionIntro
+          index="07"
+          kicker="Now / current work"
+          title="Three questions under active pressure."
+          note="A snapshot of what is closest to the keyboard, kept small enough to be honest and current enough to be useful."
+        />
+        <div className="now-ledger">
           {workstreams.map((item) => (
-            <article className="workstream" key={item.id}>
-              <div className="workstream__head">
+            <article key={item.id}>
+              <div className="now-ledger__heading">
                 <span>{item.id}</span>
-                <span>{item.stage}</span>
+                <h3>{item.title}</h3>
+                <Link href={item.href} aria-label={`Open ${item.title}`}>↗</Link>
               </div>
-              <h3>{item.title}</h3>
               <dl>
-                <div>
-                  <dt>Latest milestone</dt>
-                  <dd>{item.milestone}</dd>
-                </div>
-                <div>
-                  <dt>Next question</dt>
-                  <dd>{item.next}</dd>
-                </div>
+                <div><dt>Latest milestone</dt><dd>{item.milestone}</dd></div>
+                <div><dt>Next question</dt><dd>{item.next}</dd></div>
               </dl>
             </article>
           ))}
         </div>
-        <Link className="text-link text-link--accent current-focus__link" href="/now">
+        <Link className="action-link now-section__link" href="/now">
           Read the full update <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
+      </section>
+
+      <section className="contact-section section-shell" id="contact" aria-labelledby="contact-heading">
+        <div>
+          <span className="section-intro__index">08</span>
+          <p className="section-kicker">Contact</p>
+        </div>
+        <h2 id="contact-heading">Have a difficult problem or an interesting question?</h2>
+        <div>
+          <p>
+            I&apos;m interested in thoughtful conversations about AI systems,
+            research, engineering, and the work of making technical ideas clear.
+          </p>
+          <a className="contact-email" href={`mailto:${siteConfig.email}`}>
+            {siteConfig.email} <ArrowUpRight size={21} aria-hidden="true" />
+          </a>
+        </div>
       </section>
     </>
   );

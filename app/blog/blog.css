@@ -129,7 +129,7 @@
 .blog-tag-filter button[aria-pressed="true"],
 .blog-empty-state button:hover {
   border-color: var(--blog-accent);
-  background: rgba(243, 223, 139, 0.1);
+  background: var(--accent-muted);
   color: var(--blog-accent);
 }
 
@@ -552,7 +552,7 @@
 
 .technical-article-prose a {
   color: var(--blog-accent);
-  text-decoration-color: rgba(243, 223, 139, 0.45);
+  text-decoration-color: color-mix(in srgb, var(--blog-accent) 45%, transparent);
   text-underline-offset: 0.2em;
 }
 
@@ -592,7 +592,7 @@
   padding: 0.16rem 0.35rem;
   border: 1px solid var(--blog-border);
   border-radius: 0.18rem;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--blog-surface-soft);
   color: var(--blog-accent);
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.86em;
@@ -689,12 +689,12 @@ figure[data-rehype-pretty-code-figure] figcaption + .article-code-shell {
 
 .article-code-block [data-highlighted-line] {
   border-left: 2px solid var(--blog-accent);
-  background: rgba(243, 223, 139, 0.1);
+  background: var(--accent-muted);
 }
 
 .article-code-block [data-highlighted-chars] {
   border-bottom: 1px solid var(--blog-accent);
-  background: rgba(243, 223, 139, 0.12);
+  background: var(--accent-muted);
 }
 
 .code-copy-button {
@@ -762,7 +762,7 @@ figure[data-rehype-pretty-code-figure] figcaption + .article-code-shell {
 .mdx-callout {
   padding: 1.25rem 1.4rem;
   border-left: 2px solid var(--blog-accent);
-  background: rgba(243, 223, 139, 0.07);
+  background: var(--accent-muted);
 }
 
 .mdx-callout[data-tone="warning"] {
@@ -813,7 +813,7 @@ figure[data-rehype-pretty-code-figure] figcaption + .article-code-shell {
 .mdx-theorem {
   padding: 1.4rem;
   border: 1px solid var(--blog-border);
-  background: rgba(255, 255, 255, 0.018);
+  background: var(--blog-surface-soft);
 }
 
 .technical-article-prose .mdx-definition h3 {
@@ -868,7 +868,7 @@ figure[data-rehype-pretty-code-figure] figcaption + .article-code-shell {
 .mdx-figure-content {
   padding: clamp(1rem, 4vw, 2.25rem);
   border: 1px solid var(--blog-border);
-  background: rgba(255, 255, 255, 0.018);
+  background: var(--blog-surface-soft);
 }
 
 .mdx-figure figcaption {
@@ -918,7 +918,7 @@ figure[data-rehype-pretty-code-figure] figcaption + .article-code-shell {
 
 .crf-lattice-column i.is-path {
   border-color: var(--blog-accent);
-  background: rgba(243, 223, 139, 0.12);
+  background: var(--accent-muted);
   color: var(--blog-accent);
 }
 
@@ -1137,13 +1137,13 @@ figure[data-rehype-pretty-code-figure] figcaption + .article-code-shell {
   align-content: center;
   min-height: 10rem;
   padding: 1.5rem;
-  background: var(--background, #06111f);
+  background: var(--background);
   color: var(--blog-ink);
   text-decoration: none;
 }
 
 .article-pagination-spacer {
-  background: var(--background, #06111f);
+  background: var(--background);
 }
 
 .article-pagination-link.is-next {

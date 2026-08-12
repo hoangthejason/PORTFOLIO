@@ -2,114 +2,95 @@
 
 ## Intent
 
-The interface combines an AI research portfolio, mathematical notebook,
-technical journal, and small computational laboratory. Its character comes from
-composition, typography, rules, indexes, and meaningful technical diagrams—not
-decorative effects.
+The portfolio is a warm editorial workspace for an AI/ML researcher. It should
+feel human, rigorous, and quietly playful: oversized type and generous space do
+most of the visual work, while computational diagrams explain real systems.
+Coral is used as punctuation, never as decoration without purpose.
 
 ## Color tokens
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--background` | `#06111f` | Primary page field |
-| `--background-elevated` | `#0b1828` | Article tools and diagrams |
-| `--surface` | `#102033` | Selected interactive states |
-| `--surface-soft` | `#14263a` | Secondary controls |
-| `--foreground` | `#f7f8f2` | Primary text |
-| `--foreground-warm` | `#f1f0e8` | Editorial emphasis |
-| `--foreground-muted` | `#b3bfce` | Supporting copy |
-| `--foreground-subtle` | `#8190a3` | Metadata and annotations |
-| `--accent` | `#f3df8b` | Focus, active state, and sparing emphasis |
-| `--accent-strong` | `#ffe69a` | Keyboard focus |
-| `--border` | `rgba(255,255,255,.10)` | Quiet division |
-| `--border-strong` | `rgba(255,255,255,.18)` | Structural boundaries |
+The default theme is warm light and the dark theme is a direct tonal inversion.
+Both themes use the same semantic tokens so pages, MDX components, and lab
+controls remain coherent.
 
-Muted text is intentionally lighter than the initial palette suggestion to
-keep body and metadata contrast comfortable against deep navy.
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--background` | `#f5f5f2` | `#111111` | Primary page field |
+| `--background-elevated` | `#ecece7` | `#191919` | Figures and inset work areas |
+| `--surface` | `#ffffff` | `#1f1f1f` | Interactive surfaces |
+| `--surface-soft` | `#e7e7e2` | `#292929` | Quiet secondary states |
+| `--foreground` | `#111111` | `#f5f5f2` | Primary text |
+| `--foreground-muted` | `#555550` | `#b9b9b2` | Supporting copy |
+| `--foreground-subtle` | `#777770` | `#8f8f89` | Metadata and annotations |
+| `--accent` | `#ff5a36` | `#ff6b4a` | Focus, action, and sparing emphasis |
+| `--border` | `rgba(17,17,17,.16)` | `rgba(245,245,242,.16)` | Quiet division |
+| `--border-strong` | `rgba(17,17,17,.38)` | `rgba(245,245,242,.38)` | Structural boundaries |
+
+All foreground and control combinations should retain comfortable WCAG AA
+contrast. Never lower body-copy contrast to create atmosphere.
 
 ## Typography
 
 Three roles are used:
 
-- Space Grotesk: headings and large editorial statements.
-- Geist: body copy and interface text.
-- Geist Mono: equations metadata, indexes, labels, and code.
+- Manrope: body copy, interface text, and compact headings.
+- Instrument Serif: oversized editorial statements and expressive display type.
+- Geist Mono: equations, metadata, indexes, labels, and code.
 
-Article prose is approximately 18px with a line height near 1.8 and a maximum
-line length around 72 characters. Headings use restrained negative tracking;
-metadata uses uppercase monospace with extra tracking. Body copy is never set in
-tiny type.
+Display headings use fluid `clamp()` scales, tight line height, and restrained
+negative tracking. Article prose remains around 18px with a line height near
+1.8 and a maximum line length around 72 characters. Labels may be small only
+when they are supplementary and use increased spacing.
 
 ## Spacing and layout
 
-- Desktop content max-width: `1280px`.
-- Primary desktop gutters: 24–48px, increasing naturally on wide displays.
-- Article prose is narrower than page chrome.
-- Major sections use 92–168px vertical space, separated by one-pixel rules.
-- Internal spacing follows an approximate 4/8px rhythm.
-- Border radii are absent or minimal. Circles are reserved for nodes and status.
+- Desktop content max-width: `1360px`.
+- Gutters scale fluidly from 20px on mobile to 56px on wide screens.
+- Major sections use approximately 104–176px of vertical space.
+- One-pixel rules, baseline alignment, and whitespace create hierarchy.
+- Border radii are absent or minimal; circles are reserved for graph nodes.
+- Desktop composition is asymmetric. Mobile recomposes diagrams and metadata
+  rather than shrinking desktop layouts.
 
-Desktop composition is intentionally asymmetric. Mobile does not merely stack
-desktop cards: metadata moves below titles, project architecture becomes a
-vertical pipeline, workstreams become records, and publication entries expose
-their key metadata in a second row.
+Cards are used only for functional groupings such as lab controls or technical
+figures. Project and writing collections are editorial rows and spreads.
 
 ## Navigation
 
-The header is sticky, 72px on desktop and 66px on compact screens. It includes:
+The header is sticky and compact. The wordmark combines `HOÀNG` with the role
+label, while the primary routes are Work, Notes, Lab, About, and Now. A visible
+theme control persists the visitor's choice. Mobile uses an intentional
+full-screen navigation composition with large route labels, contact information,
+body-scroll locking, and Escape-key support.
 
-- the H mark and name;
-- current-status signal;
-- indexed route labels;
-- an accent rule for the active route;
-- a keyboard-operable mobile menu with Escape support.
-
-Every interactive element has a visible pale-yellow focus outline. The
-skip-to-content link appears on keyboard focus.
+Every interactive element has a visible coral focus outline. The skip link
+appears on keyboard focus.
 
 ## Motion
 
 Motion communicates state or computation:
 
-- computation graph edges pulse in sequence;
-- project pipeline signals move in the direction of data flow;
-- active navigation and links use small line/arrow transitions;
-- Viterbi steps update the dynamic-programming state;
-- hero parallax is limited to seven pixels.
+- the representation graph carries a signal through its active path;
+- project pipelines show data moving in one direction;
+- links and navigation use small line or arrow transitions;
+- Viterbi controls update the dynamic-programming state;
+- theme and mobile navigation transitions are brief and spatially consistent.
 
-Decorative animation pauses when the tab is hidden where practical.
-`prefers-reduced-motion` reduces transitions and disables continuous movement.
-No content depends on motion for meaning.
+`prefers-reduced-motion` disables continuous movement and shortens transitions.
+No information or interaction depends on animation.
 
-## Article components
+## Content components
 
 `Callout`, `Definition`, `Theorem`, `Proof`, `EquationNote`, `Algorithm`,
-`Figure`, `Metric`, `CodeGroup`, and `References` share:
+`Figure`, `Metric`, `CodeGroup`, and `References` share thin rules, monospace
+labels, semantic theme tokens, and readable page-level composition. Code and
+display equations scroll internally on narrow screens. Copy feedback uses
+`aria-live`.
 
-- square, thin boundaries;
-- monospace labels;
-- accent only for hierarchy;
-- readable copy on the page background;
-- no giant enclosing article card.
+## Guardrails
 
-Code and display equations scroll internally on narrow screens. Copy feedback
-uses `aria-live`.
-
-## Forbidden patterns
-
-Do not introduce:
-
-- blue-purple or rainbow gradients;
-- glassmorphism as a general surface treatment;
-- neon glow or random particle fields;
-- generic equal-card bento layouts;
-- dashboard charts, skill bars, or KPI decoration;
-- framework logo clouds;
-- fake terminal windows or macOS traffic lights;
-- decorative 3D spheres or “AI brain” imagery;
-- pill badges for ordinary metadata;
-- scroll-jacking or paragraph-by-paragraph reveal animation;
-- low-contrast gray or body copy below a comfortable reading size.
-
-New work should extend the publication grammar: index, rule, annotation,
-equation, system diagram, or evidence.
+Do not introduce blue-purple or rainbow gradients, glassmorphism, neon glow,
+random particles, equal-card bento grids, dashboard decoration, skill bars,
+framework logo clouds, fake terminal chrome, decorative 3D objects, or
+scroll-jacking. Extend the existing editorial grammar with type, rule,
+annotation, equation, system diagram, or evidence.

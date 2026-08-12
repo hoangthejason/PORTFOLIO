@@ -176,7 +176,7 @@
   height: 0.42rem;
   border-radius: 50%;
   background: var(--project-accent);
-  box-shadow: 0 0 0 3px rgba(243, 223, 139, 0.1);
+  box-shadow: 0 0 0 3px var(--accent-muted);
 }
 
 .technologyLine,
@@ -371,7 +371,7 @@
   padding: clamp(1.25rem, 3vw, 2.4rem);
   overflow: hidden;
   border: 1px solid var(--project-border);
-  background-color: rgba(16, 32, 51, 0.58);
+  background-color: var(--background-elevated);
   background-image:
     linear-gradient(var(--project-border) 1px, transparent 1px),
     linear-gradient(90deg, var(--project-border) 1px, transparent 1px);
@@ -398,7 +398,7 @@
   justify-content: center;
   padding: 1rem;
   border: 1px solid var(--project-border-strong);
-  background: #0b1828;
+  background: var(--background-elevated);
 }
 
 .pipelineNode span {
@@ -423,8 +423,8 @@
 }
 
 .pipelineNodeAccent {
-  border-color: rgba(243, 223, 139, 0.45);
-  background: rgba(243, 223, 139, 0.08);
+  border-color: color-mix(in srgb, var(--project-accent) 45%, transparent);
+  background: var(--accent-muted);
 }
 
 .flowArrow {
@@ -466,7 +466,7 @@
 }
 
 .timelineBase {
-  stroke: rgba(255, 255, 255, 0.25);
+  stroke: var(--project-border-strong);
   stroke-width: 2;
 }
 
@@ -477,12 +477,12 @@
 }
 
 .timelineCandidate {
-  fill: #77869a;
+  fill: var(--project-subtle);
 }
 
 .timelineSelected {
   fill: var(--project-accent);
-  stroke: #0b1828;
+  stroke: var(--background-elevated);
   stroke-width: 4;
 }
 
@@ -496,13 +496,13 @@
 
 .timelineGuide {
   fill: none;
-  stroke: rgba(243, 223, 139, 0.55);
+  stroke: color-mix(in srgb, var(--project-accent) 55%, transparent);
   stroke-dasharray: 3 4;
 }
 
 .timelineOutput {
-  fill: #0b1828;
-  stroke: rgba(243, 223, 139, 0.35);
+  fill: var(--background-elevated);
+  stroke: color-mix(in srgb, var(--project-accent) 35%, transparent);
 }
 
 .timelineOutputText {
@@ -525,7 +525,7 @@
   flex-direction: column;
   padding: 1rem;
   border-top: 1px solid var(--project-accent);
-  background: #0b1828;
+  background: var(--background-elevated);
 }
 
 .learningLoop li > span {
@@ -821,7 +821,7 @@
   margin-bottom: 2.5rem;
   padding: 1.3rem 1.5rem;
   border-left: 2px solid var(--project-accent);
-  background: rgba(243, 223, 139, 0.07);
+  background: var(--accent-muted);
 }
 
 .resultsNotice strong {
@@ -1045,7 +1045,7 @@
   flex-direction: column;
   justify-content: center;
   padding: 1.5rem;
-  background: var(--background, #06111f);
+  background: var(--background);
   color: var(--project-ink);
   text-decoration: none;
 }
@@ -1070,7 +1070,7 @@
 
 .projectPagination a:hover,
 .projectPagination a:focus-visible {
-  background: rgba(243, 223, 139, 0.06);
+  background: var(--accent-muted);
   color: var(--project-accent);
 }
 

@@ -12,10 +12,13 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer__top">
-        <p>
-          Notes, systems, and small experiments toward a more precise
-          understanding of machine intelligence.
-        </p>
+        <div>
+          <span>Have a question, idea, or hard problem?</span>
+          <p>Let&apos;s make something <em>intelligent.</em></p>
+          <a className="footer-email" href={`mailto:${siteConfig.email}`}>
+            {siteConfig.email} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <nav aria-label="Footer navigation">
           {links.map((link) => (
             <Link
@@ -31,9 +34,9 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="site-footer__meta">
-        <span>Last updated {siteConfig.lastUpdated}</span>
-        <span>{siteConfig.version}</span>
-        <span>Ho Chi Minh City · UTC+7</span>
+        <span>© 2026 HOÀNG</span>
+        <span>DESIGNED AS A LIVING RESEARCH RECORD</span>
+        <span>HO CHI MINH CITY · UTC+7</span>
       </div>
     </footer>
   );

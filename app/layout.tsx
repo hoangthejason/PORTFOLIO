@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Geist_Mono, Instrument_Serif, Manrope } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -8,15 +8,22 @@ import { SkipLink } from "@/components/navigation/skip-link";
 import { absoluteUrl } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
 
-const bodyFont = Geist({
+const bodyFont = Manrope({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const headingFont = Space_Grotesk({
+const headingFont = Manrope({
   variable: "--font-heading",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const displayFont = Instrument_Serif({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -27,8 +34,11 @@ const monoFont = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#06111f",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -40,7 +50,7 @@ export const metadata: Metadata = {
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  applicationName: `${siteConfig.name} — Technical Portfolio`,
+  applicationName: `${siteConfig.name} — AI Research Portfolio`,
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -87,12 +97,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{const saved=localStorage.getItem("theme");const theme=saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=theme}catch(e){}`,
+          }}
+        />
+      </head>
       <body
-        className={`${bodyFont.variable} ${headingFont.variable} ${monoFont.variable}`}
+        className={`${bodyFont.variable} ${headingFont.variable} ${displayFont.variable} ${monoFont.variable}`}
       >
         <SkipLink />
-        <div className="site-grid" aria-hidden="true" />
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />

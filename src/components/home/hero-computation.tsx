@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 const verticals = Array.from({ length: 9 }, (_, index) => 22 + index * 44);
@@ -36,7 +35,6 @@ const edges = [
 
 export function HeroComputation() {
   const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(true);
 
   useEffect(() => {
@@ -46,7 +44,7 @@ export function HeroComputation() {
   }, []);
 
   function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
-    if (reducedMotion || !ref.current) return;
+    if (!ref.current) return;
     const bounds = ref.current.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -60,22 +58,19 @@ export function HeroComputation() {
   }
 
   return (
-    <motion.div
+    <div
       ref={ref}
       className={`hero-computation ${active ? "hero-computation--active" : ""}`}
-      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 0.12 }}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
-      aria-label="Animated neural computation graph with three inputs, four hidden representations, and one output"
+      aria-label="Animated representation flow with three signals, four latent states, and one resolved output"
       role="img"
     >
       <div className="hero-computation__chrome">
-        <span>COMPUTATION / 01</span>
+        <span>REPRESENTATION / 00</span>
         <span className="hero-computation__live">
           <i aria-hidden="true" />
-          forward pass
+          signal trace
         </span>
       </div>
 
@@ -140,8 +135,8 @@ export function HeroComputation() {
         <span>
           W ∈ ℝ<sup>4×3</sup>
         </span>
-        <span>confidence&nbsp; 0.873</span>
+        <span>path&nbsp; /&nbsp; active</span>
       </div>
-    </motion.div>
+    </div>
   );
 }

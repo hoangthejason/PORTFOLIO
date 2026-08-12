@@ -227,7 +227,7 @@
   height: 0.7rem;
   border: 1px solid var(--about-accent);
   border-radius: 50%;
-  background: var(--background, #06111f);
+  background: var(--background);
 }
 
 .methodPointOne {
@@ -243,7 +243,7 @@
 .methodPointThree {
   left: 78%;
   bottom: 79%;
-  box-shadow: 0 0 0 5px rgba(243, 223, 139, 0.1);
+  box-shadow: 0 0 0 5px var(--accent-muted);
 }
 
 .methodAxes::after {

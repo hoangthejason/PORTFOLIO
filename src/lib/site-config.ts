@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Hoàng",
   shortName: "H.",
-  title: "Hoàng — AI, mathematics, and systems",
+  title: "Hoàng — AI researcher and engineer",
   description:
-    "A computer science portfolio and technical notebook about artificial intelligence, natural language processing, mathematical foundations, and experiments from first principles.",
+    "The portfolio of Hoàng, a Computer Science student building AI systems across biomedical NLP, information retrieval, video understanding, and mathematical foundations.",
   url: "https://2teachis2learn.io.vn",
   locale: "en_US",
   email: "minhhoang2712006@gmail.com",
@@ -13,9 +13,8 @@ export const siteConfig = {
   version: "v0.2.0",
   lastUpdated: "2026-08-10",
   navigation: [
-    { href: "/", label: "Home" },
-    { href: "/projects", label: "Projects" },
-    { href: "/blog", label: "Blog" },
+    { href: "/projects", label: "Work" },
+    { href: "/blog", label: "Notes" },
     { href: "/lab", label: "Lab" },
     { href: "/about", label: "About" },
     { href: "/now", label: "Now" },

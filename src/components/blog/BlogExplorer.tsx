@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { BlogPostSummary } from "@/types/content";
 
@@ -19,10 +19,15 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
 });
 
 export function BlogExplorer({ posts, tags, initialTag }: BlogExplorerProps) {
+  const explorerRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState<string | null>(
     initialTag && tags.includes(initialTag) ? initialTag : null,
   );
+
+  useEffect(() => {
+    explorerRef.current?.setAttribute("data-client-ready", "true");
+  }, []);
 
   const filteredPosts = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
@@ -47,7 +52,7 @@ export function BlogExplorer({ posts, tags, initialTag }: BlogExplorerProps) {
   const indexedPosts = filteredPosts.filter((post) => post.slug !== leadPost?.slug);
 
   return (
-    <div className="blog-explorer">
+    <div ref={explorerRef} className="blog-explorer" data-client-ready="false">
       <div className="blog-controls" aria-label="Article search and filters">
         <label className="blog-search">
           <span>Search the notebook</span>

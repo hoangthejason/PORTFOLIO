@@ -10,18 +10,18 @@ test("homepage loads and primary navigation works", async ({ page }) => {
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: /Studying intelligence through/i,
+      name: /I build intelligent systems/i,
     }),
   ).toBeVisible();
-  await expect(page.getByRole("img", { name: /neural computation graph/i })).toBeVisible();
+  await expect(page.getByRole("img", { name: /representation flow/i })).toBeVisible();
   await expect(
     page.getByRole("link", {
       name: /Practical Error Analysis for Biomedical Named Entity Recognition/i,
     }),
-  ).toContainText("22 Jul 2026");
+  ).toContainText("Jul 22, 2026");
 
   await page.getByRole("navigation", { name: "Primary navigation" })
-    .getByRole("link", { name: /Blog/i })
+    .getByRole("link", { name: /Notes/i })
     .click();
   await expect(page).toHaveURL(/\/blog$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
@@ -29,12 +29,25 @@ test("homepage loads and primary navigation works", async ({ page }) => {
   );
 });
 
+test("theme preference toggles and persists", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".site-header")).toHaveAttribute("data-client-ready", "true");
+  const initialTheme = await page.locator("html").getAttribute("data-theme");
+  await page.getByRole("button", { name: "Toggle color theme" }).click();
+  const nextTheme = initialTheme === "dark" ? "light" : "dark";
+  await expect(page.locator("html")).toHaveAttribute("data-theme", nextTheme);
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", nextTheme);
+});
+
 test("blog index filters and article renders math and code", async ({ page }) => {
   await page.goto("/blog");
+  await expect(page.locator(".blog-explorer")).toHaveAttribute("data-client-ready", "true");
   await expect(page.getByText("4 articles", { exact: false })).toBeVisible();
 
   const search = page.getByRole("searchbox", { name: /Search the notebook/i });
-  await search.fill("Viterbi");
+  await search.pressSequentially("Viterbi");
   await expect(page.getByText("1 article", { exact: false })).toBeVisible();
 
   await page.goto(`/blog/${articleSlug}`);
@@ -64,16 +77,20 @@ test("project page and lab visualizer work", async ({ page }) => {
   await expect(page.getByText("Step 0 / 4")).toBeVisible();
   await page.getByRole("button", { name: /Next/i }).click();
   await expect(page.getByText("Step 1 / 4")).toBeVisible();
-  await expect(page.getByText("Initialize", { exact: true })).toBeVisible();
+  await expect(page.getByText("Initialize", { exact: true }).first()).toBeVisible();
 });
 
 test("mobile navigation and horizontal containment", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await expect(page.locator(".site-header")).toHaveAttribute("data-client-ready", "true");
 
   const trigger = page.getByRole("button", { name: "Open navigation" });
   await trigger.click();
-  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("button", { name: "Close navigation" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
   await expect(
     page.getByRole("navigation", { name: "Mobile navigation" }),
   ).toBeVisible();
